@@ -123,7 +123,6 @@ const Header = () => {
          //    { name: "Benefits", href: "/careers#benefits" },
          // ],
       },
-      { name: "Blog", href: "/blog" },
       { name: "Contact", href: "/contact" },
    ];
 
@@ -257,12 +256,16 @@ const Header = () => {
                         </div>
                      ))}
                   </nav>
-                  <div className="mx-4 w-px h-6 bg-gray-200"></div>
                   <Search />
+                  <div className="ml-3 w-px h-6 bg-gray-200"></div>
                </div>
 
-               {/* CTA Button & Mobile Menu Toggle */}
-               <div className="flex items-center space-x-3">
+               {/* Search, CTA Button & Mobile Menu Toggle */}
+               <div className="flex items-center gap-2 sm:gap-3">
+                  {/* Keep the compact search control beside the menu toggle on mobile. */}
+                  <div className="lg:hidden">
+                     <Search />
+                  </div>
                   {location.pathname !== "/contact" && (
                      <Button
                         size="sm"

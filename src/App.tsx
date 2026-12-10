@@ -21,6 +21,7 @@ import BlogDetail from "./components/BlogDetails";
 import Blog from "./components/Blog";
 import BlogDetails from "./components/BlogDetails";
 import IndustryDetails from "./components/IndustryDetails";
+import JobApplication from "./components/JobApplication";
 
 
 
@@ -44,6 +45,7 @@ const App = () => (
                   <Route path="/industries" element={<Industries />} />
                   <Route path="/industries/:industryId" element={<IndustryDetails />} />
                   <Route path="/careers" element={<CareersSection />} />
+                  <Route path="/careers/apply/:jobId" element={<JobApplication />} />
                   <Route path="/login" element={<LoginForm onLogin={(role) => console.log(role)} />} />
                   <Route path="*" element={<NotFound />} />
                </Route>
