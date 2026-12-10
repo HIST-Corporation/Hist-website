@@ -3,6 +3,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Search, ArrowRight, Globe, Briefcase, Layers, Code, Server, BarChart2 } from "lucide-react";
+import { Link } from "react-router-dom";
+import { openPositions } from "@/data/jobs";
 
 export function CareersSection() {
    const jobCategories = [
@@ -12,32 +14,6 @@ export function CareersSection() {
       { name: "Infrastructure", icon: <Server className="w-5 h-5" />, count: 15 },
    ];
 
-   const openPositions = [
-      {
-         title: "Frontend Developer",
-         type: "Full-time",
-         location: "Remote",
-         department: "Engineering",
-      },
-      {
-         title: "UX Designer",
-         type: "Contract",
-         location: "San Francisco, CA",
-         department: "Product",
-      },
-      {
-         title: "Data Analyst",
-         type: "Full-time",
-         location: "New York, NY",
-         department: "Data Science",
-      },
-      {
-         title: "DevOps Engineer",
-         type: "Full-time",
-         location: "Remote",
-         department: "Infrastructure",
-      },
-   ];
 
    return (
       <section className="py-20 bg-gray-50">
@@ -108,8 +84,8 @@ export function CareersSection() {
                </div>
 
                <div className="space-y-4">
-                  {openPositions.map((job, index) => (
-                     <Card key={index} className="hover:shadow-md transition-shadow border border-gray-100">
+                  {openPositions.map((job) => (
+                     <Card key={job.id} className="hover:shadow-md transition-shadow border border-gray-100">
                         <CardContent className="p-6">
                            <div className="flex flex-col md:flex-row md:items-center justify-between">
                               <div className="mb-4 md:mb-0">
@@ -126,9 +102,11 @@ export function CareersSection() {
                                     </span>
                                  </div>
                               </div>
-                              <Button variant="outline" className="text-hist-blue border-hist-blue group">
-                                 Apply Now
-                                 <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                              <Button asChild variant="outline" className="text-hist-blue border-hist-blue group">
+                                 <Link to={`/careers/apply/${job.id}`}>
+                                    Apply Now
+                                    <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                                 </Link>
                               </Button>
                            </div>
                         </CardContent>

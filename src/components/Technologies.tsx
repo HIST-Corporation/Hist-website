@@ -41,18 +41,6 @@ const Technologies = () => {
          logo: "https://static.cdnlogo.com/logos/a/19/aws.svg",
       },
       {
-         name: "Azure",
-         category: "Cloud",
-         color: "#0089D6",
-         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg",
-      },
-      {
-         name: "MongoDB",
-         category: "Database",
-         color: "#47A248",
-         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
-      },
-      {
          name: "PostgreSQL",
          category: "Database",
          color: "#336791",
@@ -94,6 +82,12 @@ const Technologies = () => {
          color: "#E10098",
          logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg",
       },
+      {
+         name: "TypeScript",
+         category: "Frontend",
+         color: "#3178C6",
+         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
+      },
    ];
 
    const categories = [...new Set(technologies.map((tech) => tech.category))];
@@ -116,7 +110,7 @@ const Technologies = () => {
             <div className="text-center mb-16">
                <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
                   Cutting-Edge{" "}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-hist-blue-600 to-hist-blue-400">
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-hist-blue-dark to-hist-blue">
                      Technology Stack
                   </span>
                </h2>
@@ -156,7 +150,7 @@ const Technologies = () => {
             </div>
 
             {/* Technology Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 mb-20">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-6 mb-20">
                {filteredTechs.map((tech, index) => (
                   <div
                      key={tech.name}
@@ -180,7 +174,7 @@ const Technologies = () => {
 
             {/* Bottom CTA — HIST brand colours */}
             <div className="text-center">
-               <div className="relative overflow-hidden bg-hist-blue text-white rounded-3xl px-6 py-12 md:px-12 md:py-14 max-w-4xl mx-auto shadow-[0_30px_60px_-24px_rgba(61,79,138,0.7)]">
+               <div className="relative overflow-hidden bg-hist-blue text-white rounded-3xl px-6 py-10 md:px-16 md:py-12 max-w-6xl mx-auto shadow-[0_30px_60px_-24px_rgba(61,79,138,0.7)]">
                   <div aria-hidden="true" className="absolute -top-24 -right-20 w-64 h-64 rounded-full bg-hist-blue-light"></div>
                   <div aria-hidden="true" className="absolute -bottom-28 -left-20 w-64 h-64 rounded-full bg-hist-blue-dark"></div>
                   <div aria-hidden="true" className="absolute top-8 left-10 w-4 h-4 rounded-full bg-hist-yellow"></div>
@@ -189,8 +183,8 @@ const Technologies = () => {
                      <span className="inline-block px-4 py-1.5 mb-5 rounded-full border border-hist-yellow/60 bg-hist-yellow/15 text-hist-yellow-200 text-sm font-semibold">
                         Any stack. Any scale.
                      </span>
-                     <h3 className="text-2xl md:text-3xl font-bold mb-4">Need a Custom Technology Solution?</h3>
-                     <p className="text-hist-blue-100 mb-8 max-w-2xl mx-auto">
+                     <h3 className="text-xl md:text-2xl font-bold mb-3">Need a Custom Technology Solution?</h3>
+                     <p className="text-hist-blue-100 mb-6 max-w-2xl mx-auto">
                         Our expert team can adapt to any technology stack or recommend the best solution for your
                         specific needs.
                      </p>

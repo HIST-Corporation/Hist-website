@@ -12,6 +12,10 @@ import {
    ArrowRight,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { services as serviceData } from "@/data/services";
+
+// Photo for each card comes from the same data file the detail pages use
+const imageFor = (id: string) => serviceData.find((s) => s.id === id)?.image;
 
 const services = [
    {
@@ -102,9 +106,24 @@ const Services = () => {
                      key={service.id}
                      className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hist-blue focus-visible:ring-offset-2 rounded-lg transition-all"
                   >
-                     <Card className="group hover:shadow-xl transition-all duration-300 border-0 hist-shadow hover:hist-glow h-full">
+                     <Card className="group hover:shadow-xl transition-all duration-300 border-0 hist-shadow hover:hist-glow h-full overflow-hidden">
+                        {imageFor(service.id) && (
+                           <div className="relative h-44 overflow-hidden">
+                              <img
+                                 src={imageFor(service.id)}
+                                 alt={service.title}
+                                 loading="lazy"
+                                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                              />
+                              <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                           </div>
+                        )}
                         <CardContent className="p-6">
-                           <div className="w-12 h-12 bg-hist-blue-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-hist-yellow transition-colors">
+                           <div
+                              className={`w-12 h-12 bg-hist-blue-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-hist-yellow transition-colors ${
+                                 imageFor(service.id) ? "-mt-12 relative border-4 border-white shadow-md" : ""
+                              }`}
+                           >
                               <service.icon className="w-6 h-6 text-hist-blue group-hover:text-hist-blue-dark" />
                            </div>
 
