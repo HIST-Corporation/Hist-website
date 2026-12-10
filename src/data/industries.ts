@@ -4,6 +4,10 @@ export interface Industry {
    id: string;
    icon: React.ComponentType<any>;
    title: string;
+   /** Photo shown in the top box on the industry detail page */
+   image?: string;
+   /** Photo shown behind the "Our Approach" box on the industry detail page */
+   approachImage?: string;
    shortDescription: string;
    projects: string;
    iconColor: string;
@@ -30,6 +34,8 @@ export interface Industry {
 export const industries: Industry[] = [
    {
       id: "education",
+      image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80",
+      approachImage: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1200&q=80",
       icon: BookOpen,
       title: "Education",
       projects: "+ Projects",
@@ -91,6 +97,8 @@ export const industries: Industry[] = [
    },
    {
       id: "healthcare",
+      image: "https://images.unsplash.com/photo-1504813184591-01572f98c85f?auto=format&fit=crop&w=1200&q=80",
+      approachImage: "https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=1200&q=80",
       icon: Heart,
       title: "Healthcare",
       projects: "3+ Projects",
@@ -152,6 +160,8 @@ export const industries: Industry[] = [
    },
    {
       id: "finance",
+      image: "https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?auto=format&fit=crop&w=1200&q=80",
+      approachImage: "https://images.unsplash.com/photo-1462396240927-52058a6a84ec?auto=format&fit=crop&w=1200&q=80",
       icon: Briefcase,
       title: "Finance",
       projects: "5+ Projects",
@@ -213,6 +223,8 @@ export const industries: Industry[] = [
    },
    {
       id: "retail-ecommerce",
+      image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1200&q=80",
+      approachImage: "https://images.unsplash.com/photo-1586880244406-556ebe35f282?auto=format&fit=crop&w=1200&q=80",
       icon: ShoppingBag,
       title: "Retail & E-commerce",
       projects: "5+ Projects",
@@ -274,6 +286,8 @@ export const industries: Industry[] = [
    },
    {
       id: "government",
+      image: "https://images.unsplash.com/photo-1523292562811-8fa7962a78c8?auto=format&fit=crop&w=1200&q=80",
+      approachImage: "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=80",
       icon: Calendar,
       title: "Government",
       projects: "2+ Projects",
@@ -335,6 +349,8 @@ export const industries: Industry[] = [
    },
    {
       id: "logistics",
+      image: "https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1200&q=80",
+      approachImage: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80",
       icon: MapPin,
       title: "Logistics",
       projects: "2+ Projects",

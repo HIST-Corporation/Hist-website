@@ -171,18 +171,24 @@ const ServiceDetail = () => {
                   </div>
 
                   <div className="relative h-96 rounded-2xl overflow-hidden shadow-xl">
-                     <div className="absolute inset-0 bg-gradient-to-r from-hist-blue/20 to-hist-blue-dark/20 rounded-2xl"></div>
-                     <div className="absolute inset-0 flex items-center justify-center">
-                        <service.icon
-                           className={`h-24 w-24 ${
-                              serviceId === "seo"
-                                 ? "text-hist-blue-600"
-                                 : serviceId === "digital-marketing"
-                                 ? "text-hist-yellow-600"
-                                 : "text-hist-blue"
-                           }`}
-                        />
-                     </div>
+                     {service.image ? (
+                        <>
+                           <img
+                              src={service.image}
+                              alt={service.title}
+                              className="absolute inset-0 w-full h-full object-cover"
+                              loading="lazy"
+                           />
+                           <div className="absolute inset-0 bg-gradient-to-t from-hist-blue-dark/30 to-transparent"></div>
+                        </>
+                     ) : (
+                        <>
+                           <div className="absolute inset-0 bg-gradient-to-r from-hist-blue/20 to-hist-blue-dark/20 rounded-2xl"></div>
+                           <div className="absolute inset-0 flex items-center justify-center">
+                              <service.icon className="h-24 w-24 text-hist-blue" />
+                           </div>
+                        </>
+                     )}
                   </div>
                </div>
             )}
@@ -393,10 +399,21 @@ const ServiceDetail = () => {
             <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
                {!isMarketingService && (
                   <div className="relative h-96 rounded-2xl overflow-hidden shadow-xl">
-                     <div className="absolute inset-0 bg-gradient-to-r from-hist-blue/20 to-hist-blue-dark/20 rounded-2xl"></div>
-                     <div className="absolute inset-0 flex items-center justify-center">
-                        <service.icon className="h-24 w-24 text-hist-blue" />
-                     </div>
+                     {service.teamImage ? (
+                        <img
+                           src={service.teamImage}
+                           alt={`HIST team working on ${service.title}`}
+                           className="absolute inset-0 w-full h-full object-cover"
+                           loading="lazy"
+                        />
+                     ) : (
+                        <>
+                           <div className="absolute inset-0 bg-gradient-to-r from-hist-blue/20 to-hist-blue-dark/20 rounded-2xl"></div>
+                           <div className="absolute inset-0 flex items-center justify-center">
+                              <service.icon className="h-24 w-24 text-hist-blue" />
+                           </div>
+                        </>
+                     )}
                   </div>
                )}
 

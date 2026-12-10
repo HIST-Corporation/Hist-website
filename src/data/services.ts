@@ -5,6 +5,10 @@ export interface Service {
    id: string;
    icon: React.ComponentType<any>;
    title: string;
+   /** Photo shown in the header box on the service detail page */
+   image?: string;
+   /** Photo shown in the "What Makes HIST the Right Team" box */
+   teamImage?: string;
    shortDescription: string;
    longDescription: string;
    features: string[];
@@ -127,6 +131,8 @@ export const services: Service[] = [
 
    {
       id: "saas-product-development",
+      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+      teamImage: "https://images.unsplash.com/photo-1556155092-490a1ba16284?auto=format&fit=crop&w=1200&q=80",
       icon: Code,
       title: "SaaS Product Development",
       shortDescription: "End-to-end SaaS solutions with scalable architecture and modern UI/UX design.",
@@ -186,6 +192,8 @@ export const services: Service[] = [
    },
    {
       id: "website-app-development",
+      image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
+      teamImage: "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1200&q=80",
       icon: Grid2x2,
       title: "Website & App Development",
       shortDescription: "Responsive websites and mobile applications built with cutting-edge technologies.",
@@ -244,6 +252,8 @@ export const services: Service[] = [
    },
    {
       id: "custom-software",
+      image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&q=80",
+      teamImage: "https://images.unsplash.com/photo-1587620962725-abab7fe55159?auto=format&fit=crop&w=1200&q=80",
       icon: Settings,
       title: "Custom Software Solutions",
       shortDescription: "Tailored software applications designed to solve specific business challenges.",
@@ -303,6 +313,8 @@ export const services: Service[] = [
    },
    {
       id: "it-consulting",
+      image: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=80",
+      teamImage: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1200&q=80",
       icon: Briefcase,
       title: "IT Consulting",
       shortDescription: "Strategic technology consulting to optimize your IT infrastructure and processes.",
@@ -361,6 +373,8 @@ export const services: Service[] = [
    },
    {
       id: "ai-ml-development",
+      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+      teamImage: "https://images.unsplash.com/photo-1542744173-05336fcc7ad4?auto=format&fit=crop&w=1200&q=80",
       icon: Star,
       title: "AI/ML Development",
       shortDescription: "Intelligent solutions powered by artificial intelligence and machine learning.",
@@ -420,6 +434,8 @@ export const services: Service[] = [
    },
    {
       id: "ui-ux-design",
+      image: "https://images.unsplash.com/photo-1587440871875-191322ee64b0?auto=format&fit=crop&w=1200&q=80",
+      teamImage: "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1200&q=80",
       icon: ImageIcon,
       title: "UI/UX Design",
       shortDescription: "User-centered design creating intuitive and engaging digital experiences.",
@@ -479,6 +495,8 @@ export const services: Service[] = [
    },
    {
       id: "maintenance-support",
+      image: "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=80",
+      teamImage: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80",
       icon: Heart,
       title: "Maintenance & Support",
       shortDescription: "24/7 technical support and maintenance services for your digital assets.",
@@ -538,6 +556,8 @@ export const services: Service[] = [
    },
    {
       id: "cloud-services",
+      image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
+      teamImage: "https://images.unsplash.com/photo-1584169417032-d34e8d805e8b?auto=format&fit=crop&w=1200&q=80",
       icon: Calendar,
       title: "Cloud Services",
       shortDescription: "Cloud migration, deployment, and management services for modern infrastructure.",

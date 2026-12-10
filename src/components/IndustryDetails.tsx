@@ -93,16 +93,30 @@ const IndustryDetail = () => {
                </div>
 
                <div className="relative h-96 rounded-2xl overflow-hidden shadow-xl">
-                  <div
-                     className={`absolute inset-0 ${industry.bgColor
-                        .replace("bg-", "bg-")
-                        .replace("group-hover:", "")} opacity-30 rounded-2xl`}
-                  ></div>
-                  <div className="absolute inset-0 flex items-center justify-center">
-                     <industry.icon
-                        className={`h-24 w-24 ${industry.iconColor.replace("text-", "").replace("group-hover:", "")}`}
-                     />
-                  </div>
+                  {industry.image ? (
+                     <>
+                        <img
+                           src={industry.image}
+                           alt={industry.title}
+                           className="absolute inset-0 w-full h-full object-cover"
+                           loading="lazy"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent"></div>
+                     </>
+                  ) : (
+                     <>
+                        <div
+                           className={`absolute inset-0 ${industry.bgColor
+                              .replace("bg-", "bg-")
+                              .replace("group-hover:", "")} opacity-30 rounded-2xl`}
+                        ></div>
+                        <div className="absolute inset-0 flex items-center justify-center">
+                           <industry.icon
+                              className={`h-24 w-24 ${industry.iconColor.replace("text-", "").replace("group-hover:", "")}`}
+                           />
+                        </div>
+                     </>
+                  )}
                </div>
             </div>
 
@@ -172,13 +186,22 @@ const IndustryDetail = () => {
             {/* Why Choose HIST Section */}
             <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
                <div className="relative h-96 rounded-2xl overflow-hidden shadow-xl">
-                  <div
-                     className={`absolute inset-0 ${industry.bgColor
-                        .replace("bg-", "bg-")
-                        .replace("group-hover:", "")} opacity-20 rounded-2xl`}
-                  ></div>
+                  {industry.approachImage ? (
+                     <img
+                        src={industry.approachImage}
+                        alt={`${industry.title} at work`}
+                        className="absolute inset-0 w-full h-full object-cover"
+                        loading="lazy"
+                     />
+                  ) : (
+                     <div
+                        className={`absolute inset-0 ${industry.bgColor
+                           .replace("bg-", "bg-")
+                           .replace("group-hover:", "")} opacity-20 rounded-2xl`}
+                     ></div>
+                  )}
                   <div className="absolute inset-0 flex items-center justify-center">
-                     <div className="bg-white/80 backdrop-blur-sm p-8 rounded-xl shadow-lg w-4/5">
+                     <div className="bg-white/85 backdrop-blur-sm p-8 rounded-xl shadow-lg w-4/5">
                         <h3 className="text-xl font-bold mb-4">Our Approach to {industry.title}</h3>
                         <p className="text-gray-700">
                            We combine deep industry knowledge with technical expertise to deliver solutions that address
