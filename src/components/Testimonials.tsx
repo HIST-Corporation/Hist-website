@@ -1,271 +1,341 @@
 // components/Testimonials.tsx
-import React, { useRef, useEffect, useState } from "react";
+// "What Our Clients Say" — pinned, scroll-driven review deck in HIST colours.
+//
+//  • The heading always stays visible at the top.
+//  • The review card sits in the middle of the screen; the next cards peek out behind it.
+//  • Scrolling throws the top card sideways (alternating left / right, with a tilt) and brings the next one forward.
+//    Each card rests in the centre for a moment before the next change.
+//  • Below the card: a counter, client photos (click to jump) and a progress bar.
+//
+// CLIENT PHOTOS: put each photo in  public/testimonials/  using the file name in `image`
+// below (e.g. public/testimonials/bibek-regmi.jpg). Until a photo exists the card shows
+// the client's initials instead.
+import React, { useRef, useState } from "react";
+import {
+   motion,
+   MotionValue,
+   useMotionValueEvent,
+   useReducedMotion,
+   useScroll,
+   useTransform,
+} from "framer-motion";
 
-const Testimonials = () => {
-   const testimonials = [
-      {
-         name: "Bibek Regmi",
-         role: "Managing Director, NLPRC",
-         rating: 5,
-         content:
-            "House of Information Science and Technology is the best website design and development company in Nepal with highly qualified IT staff. The company offers follow-up services even after project completion.",
-      },
-      {
-         name: "Shreeram Dhakal",
-         role: "Chairman, NIMS Group Clinic",
-         rating: 5,
-         content:
-            "House of Information Science and Technology has been a game-changer for us. Their Social Media Marketing and Website Development services have transformed our online presence. We're incredibly grateful for their expertise.",
-      },
-      {
-         name: "Sulav Prasad Pudasaini",
-         role: "Founder/CEO, Eduzeit Network",
-         rating: 5,
-         content:
-            "House of Information Science and Technology has a very unique team that works professionally and understands customer needs. It's very worthy to be their customer due to timely relevant services. Very thankful for their reliable support.",
-      },
-      {
-         name: "Ram Prasad K.C.",
-         role: "Director, Himalayan Tech",
-         rating: 5,
-         content:
-            "Working with House of Information Science and Technology was a transformative experience. Their technical expertise and commitment to quality exceeded our expectations. The team delivered our project on time.",
-      },
-      {
-         name: "Sunita Sharma",
-         role: "CEO, Digital Nepal Pvt. Ltd.",
-         rating: 5,
-         content:
-            "The team at House of Information Science and Technology demonstrated exceptional professionalism and technical knowledge. They understood our requirements perfectly and delivered a solution that improved our efficiency.",
-      },
-      {
-         name: "Krishna Bahadur Thapa",
-         role: "CTO, CloudTech Innovations",
-         rating: 5,
-         content:
-            "We've partnered with House of Information Science and Technology for multiple projects, and they consistently deliver outstanding results. Their innovative approach and attention to detail make them a trusted technology partner.",
-      },
-   ];
+type Testimonial = {
+   name: string;
+   role: string;
+   rating: number;
+   image: string;
+   content: string;
+};
 
-   // State for screen size
-   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+const testimonials: Testimonial[] = [
+   {
+      name: "Bibek Regmi",
+      role: "Managing Director, NLPRC",
+      rating: 5,
+      image: "/testimonials/bibek-regmi.jpg",
+      content:
+         "House of Information Science and Technology is the best website design and development company in Nepal with highly qualified IT staff. The company offers follow-up services even after project completion.",
+   },
+   {
+      name: "Shreeram Dhakal",
+      role: "Chairman, NIMS Group Clinic",
+      rating: 5,
+      image: "/testimonials/shreeram-dhakal.jpg",
+      content:
+         "House of Information Science and Technology has been a game-changer for us. Their Social Media Marketing and Website Development services have transformed our online presence. We're incredibly grateful for their expertise.",
+   },
+   {
+      name: "Sulav Prasad Pudasaini",
+      role: "Founder/CEO, Eduzeit Network",
+      rating: 5,
+      image: "/testimonials/sulav-prasad-pudasaini.jpg",
+      content:
+         "House of Information Science and Technology has a very unique team that works professionally and understands customer needs. It's very worthy to be their customer due to timely relevant services. Very thankful for their reliable support.",
+   },
+   {
+      name: "Ram Prasad K.C.",
+      role: "Director, Himalayan Tech",
+      rating: 5,
+      image: "/testimonials/ram-prasad-kc.jpg",
+      content:
+         "Working with House of Information Science and Technology was a transformative experience. Their technical expertise and commitment to quality exceeded our expectations. The team delivered our project on time.",
+   },
+   {
+      name: "Sunita Sharma",
+      role: "CEO, Digital Nepal Pvt. Ltd.",
+      rating: 5,
+      image: "/testimonials/sunita-sharma.jpg",
+      content:
+         "The team at House of Information Science and Technology demonstrated exceptional professionalism and technical knowledge. They understood our requirements perfectly and delivered a solution that improved our efficiency.",
+   },
+   {
+      name: "Krishna Bahadur Thapa",
+      role: "CTO, CloudTech Innovations",
+      rating: 5,
+      image: "/testimonials/krishna-bahadur-thapa.jpg",
+      content:
+         "We've partnered with House of Information Science and Technology for multiple projects, and they consistently deliver outstanding results. Their innovative approach and attention to detail make them a trusted technology partner.",
+   },
+];
 
-   // Generate star icons
-   const renderStars = (count: number) => {
-      return Array.from({ length: count }).map((_, index) => (
-         <svg key={index} className="star" viewBox="0 0 24 24" width="22" height="22">
-            <path fill="#4285F4" d="M12 .587l3.668 7.431 8.2 1.193-5.934 5.787 1.402 8.168L12 18.896 4.664 23.166l1.402-8.168L.132 9.211l8.2-1.193z"/>
+const N = testimonials.length;
+
+// ---- Scroll timeline (0 → 1 = progress through the pinned section) ----
+const START = 0.06; // first card change begins
+const END = 0.94; // last card is on top
+const SCROLL_PER_CARD_VH = 75; // how much scrolling moves one card
+const SECTION_HEIGHT_VH = 100 + (N - 1) * SCROLL_PER_CARD_VH + 40;
+
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+const easeInOut = (v: number) => (v < 0.5 ? 2 * v * v : 1 - Math.pow(-2 * v + 2, 2) / 2);
+
+// Scroll progress → "which card is on top" as a float (0 … N-1).
+// Each step holds still at its start and end, so cards rest in the centre.
+const progressToIndex = (p: number) => {
+   const t = clamp01((p - START) / (END - START)) * (N - 1);
+   const k = Math.min(Math.floor(t), N - 2);
+   const frac = t - k;
+   return k + easeInOut(clamp01((frac - 0.2) / 0.6));
+};
+// Inverse used by the photo buttons: the scroll progress where card i rests on top
+const indexToProgress = (i: number) => START + (i / (N - 1)) * (END - START);
+
+const pad = (n: number) => String(n).padStart(2, "0");
+const initials = (name: string) =>
+   name
+      .split(" ")
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((p) => p[0])
+      .join("")
+      .toUpperCase();
+
+// ---------------------------------------------------------------------------------
+// Small pieces
+// ---------------------------------------------------------------------------------
+const Avatar = ({ t, size }: { t: Testimonial; size: number }) => {
+   const [failed, setFailed] = useState(false);
+   return (
+      <span
+         className="relative block shrink-0 overflow-hidden rounded-full bg-hist-gradient"
+         style={{ width: size, height: size }}
+      >
+         {!failed ? (
+            <img
+               src={t.image}
+               alt=""
+               loading="lazy"
+               className="h-full w-full object-cover"
+               onError={() => setFailed(true)}
+            />
+         ) : (
+            <span
+               className="flex h-full w-full items-center justify-center font-bold text-white"
+               style={{ fontSize: size * 0.34 }}
+            >
+               {initials(t.name)}
+            </span>
+         )}
+      </span>
+   );
+};
+
+const Stars = ({ count }: { count: number }) => (
+   <div className="flex justify-center gap-1" aria-label={`${count} out of 5 stars`}>
+      {Array.from({ length: 5 }).map((_, i) => (
+         <svg key={i} viewBox="0 0 24 24" width={20} height={20} aria-hidden>
+            <path
+               fill={i < count ? "#FBD506" : "#E5E7EB"}
+               d="M12 .587l3.668 7.431 8.2 1.193-5.934 5.787 1.402 8.168L12 18.896 4.664 23.166l1.402-8.168L.132 9.211l8.2-1.193z"
+            />
          </svg>
-      ));
-   };
+      ))}
+   </div>
+);
 
-   // Handle window resize
-   useEffect(() => {
-      const handleResize = () => {
-         setIsMobile(window.innerWidth < 768);
-      };
+const QuoteBadge = () => (
+   <div className="absolute -top-7 left-1/2 flex h-14 w-14 -translate-x-1/2 items-center justify-center rounded-2xl bg-hist-yellow shadow-lg shadow-hist-yellow/30">
+      <svg width="26" height="20" viewBox="0 0 44 34" aria-hidden>
+         <path
+            fill="#3D4F8A"
+            d="M0 34V20.4C0 8.9 6.2 2.1 17.2 0l1.9 4.6C13 6.5 10 10.3 9.6 15.4H18V34H0Zm25.4 0V20.4C25.4 8.9 31.6 2.1 42.6 0l1.4 4.6c-6.1 1.9-9.1 5.7-9.5 10.8H44V34H25.4Z"
+         />
+      </svg>
+   </div>
+);
 
-      window.addEventListener('resize', handleResize);
-      return () => window.removeEventListener('resize', handleResize);
-   }, []);
+// The review card — everything centred
+const ReviewCard = ({ t }: { t: Testimonial }) => (
+   <article className="relative flex h-full flex-col items-center justify-center rounded-[32px] border border-hist-blue-100 bg-white px-6 pb-8 pt-12 text-center shadow-[0_30px_70px_-25px_rgba(61,79,138,0.45)] sm:px-12">
+      <QuoteBadge />
+      <div className="absolute inset-x-10 top-0 h-1 rounded-b-full bg-gradient-to-r from-hist-blue via-hist-blue-light to-hist-yellow" />
 
-   // Auto-scroll and drag functionality
-   const scrollContainerRef = useRef<HTMLDivElement>(null);
-   const [isDragging, setIsDragging] = useState(false);
-   const [startX, setStartX] = useState(0);
-   const [scrollLeft, setScrollLeft] = useState(0);
-   const autoScrollRef = useRef<number | null>(null);
-   const pauseAutoScrollRef = useRef<boolean>(false);
-   const scrollSpeedRef = useRef<number>(1);
-   
-   // Auto-scroll functionality that stops at every 3rd testimonial
-   useEffect(() => {
-      let pauseTimeoutRef: NodeJS.Timeout | null = null;
-      let testimonialCountRef = 0;
-      const cardWidth = 385 + 24; // card width + gap
-      const maxTestimonials = 3; // Stop at every 3rd testimonial
-      
-      const autoScroll = () => {
-         if (pauseAutoScrollRef.current || isDragging) {
-            autoScrollRef.current = requestAnimationFrame(autoScroll);
-            return;
-         }
-         
-         const container = scrollContainerRef.current;
-         if (!container) {
-            autoScrollRef.current = requestAnimationFrame(autoScroll);
-            return;
-         }
-         
-         // Check if we've scrolled a full card width
-         if (Math.floor(container.scrollLeft / cardWidth) > testimonialCountRef) {
-            testimonialCountRef = Math.floor(container.scrollLeft / cardWidth);
-            
-            // Pause at every 3rd testimonial
-            if ((testimonialCountRef + 1) % maxTestimonials === 0) {
-               pauseAutoScrollRef.current = true;
-               
-               if (pauseTimeoutRef) clearTimeout(pauseTimeoutRef);
-               pauseTimeoutRef = setTimeout(() => {
-                  pauseAutoScrollRef.current = false;
-                  pauseTimeoutRef = null;
-               }, 3000); // Pause for 3 seconds
-            }
-         }
-         
-         // Only scroll if we haven't reached the 3rd testimonial in current cycle
-         if ((testimonialCountRef + 1) % maxTestimonials !== 0 || !pauseAutoScrollRef.current) {
-            container.scrollLeft += scrollSpeedRef.current;
-         }
-         
-         // Reset scroll position when reaching the end for infinite loop effect
-         if (container.scrollLeft >= container.scrollWidth / 3) {
-            container.scrollLeft = 0;
-            testimonialCountRef = 0; // Reset counter
-         }
-         
-         autoScrollRef.current = requestAnimationFrame(autoScroll);
-      };
-      
-      autoScrollRef.current = requestAnimationFrame(autoScroll);
-      
-      return () => {
-         if (autoScrollRef.current) {
-            cancelAnimationFrame(autoScrollRef.current);
-         }
-         if (pauseTimeoutRef) {
-            clearTimeout(pauseTimeoutRef);
-         }
-      };
-   }, [isDragging]);
-   
-   // Pause auto-scroll when mouse is over the container
-   const handleMouseEnter = () => {
-      pauseAutoScrollRef.current = true;
-   };
-   
-   const handleMouseLeave = () => {
-      pauseAutoScrollRef.current = false;
-   };
-   
-   // Drag functionality
-   const handleMouseDown = (e: React.MouseEvent) => {
-      const container = scrollContainerRef.current;
-      if (!container) return;
-      
-      // Pause auto-scroll when dragging starts
-      pauseAutoScrollRef.current = true;
-      
-      setIsDragging(true);
-      setStartX(e.pageX - container.offsetLeft);
-      setScrollLeft(container.scrollLeft);
-      
-      // Add visual feedback
-      container.style.cursor = 'grabbing';
-      container.style.userSelect = 'none';
-   };
+      <Stars count={t.rating} />
 
-   const handleMouseMove = (e: React.MouseEvent) => {
-      const container = scrollContainerRef.current;
-      if (!isDragging || !container) return;
-      
-      e.preventDefault();
-      const x = e.pageX - container.offsetLeft;
-      const walk = (x - startX) * 2; // Scroll speed multiplier
-      container.scrollLeft = scrollLeft - walk;
-   };
+      <blockquote className="mt-5 line-clamp-7 max-w-[560px] text-[15px] font-medium sm:line-clamp-6 leading-relaxed text-gray-800 sm:text-xl sm:leading-relaxed">
+         “{t.content}”
+      </blockquote>
 
-   const handleMouseUp = () => {
-      const container = scrollContainerRef.current;
-      if (!container) return;
-      
-      if (isDragging) {
-         setIsDragging(false);
-         // Restore visual feedback
-         container.style.cursor = 'grab';
-         container.style.userSelect = 'auto';
-         
-         // Resume auto-scroll after a delay
-         setTimeout(() => {
-            pauseAutoScrollRef.current = false;
-         }, 3000); // Resume after 3 seconds as per requirements
-      }
-   };
+      <div className="mt-7 flex items-center gap-4">
+         <span className="rounded-full p-[3px] ring-2 ring-hist-yellow">
+            <Avatar t={t} size={52} />
+         </span>
+         <div className="text-left">
+            <div className="text-lg font-bold leading-tight text-gray-900">{t.name}</div>
+            <div className="text-sm font-medium text-hist-blue">{t.role}</div>
+         </div>
+      </div>
+   </article>
+);
 
-   // Handle mouse leaving container while dragging
-   const handleContainerMouseLeave = () => {
-      const container = scrollContainerRef.current;
-      if (!container) return;
-      
-      if (isDragging) {
-         setIsDragging(false);
-         // Restore visual feedback
-         container.style.cursor = 'grab';
-         container.style.userSelect = 'auto';
-         
-         // Resume auto-scroll after a delay
-         setTimeout(() => {
-            pauseAutoScrollRef.current = false;
-         }, 3000); // Resume after 3 seconds
-      }
-   };
+// One card in the deck. d = distance from the top of the deck (0 = on top).
+const DeckCard = ({ t, i, index }: { t: Testimonial; i: number; index: MotionValue<number> }) => {
+   const d = useTransform(index, (v) => i - v);
+   const tilt = i % 2 === 0 ? -1 : 1;
+
+   // Waiting in the deck (v ≥ 0): stacked a little lower and smaller, slightly tilted.
+   // Leaving (v < 0): thrown sideways — alternating left / right — so it never covers the heading.
+   const y = useTransform(d, (v) => (v >= 0 ? `${Math.min(v, 2) * 14}px` : `${-v * 40}px`));
+   const x = useTransform(d, (v) => (v >= 0 ? "0vw" : `${v * 110 * -tilt}vw`));
+   const scale = useTransform(d, (v) => (v >= 0 ? 1 - Math.min(v, 2) * 0.05 : 1 + v * 0.08));
+   const rotate = useTransform(d, (v) => (v >= 0 ? tilt * Math.min(v, 1) * 2.5 : v * 16 * -tilt));
+   const opacity = useTransform(d, (v) => (v >= 0 ? clamp01(3 - v) : clamp01(1 + v * 2.8)));
+   // cards behind the top one are slightly washed out so the top card stands out
+   const veil = useTransform(d, (v) => (v > 0 ? Math.min(v * 1.5, 1) * 0.9 : 0));
 
    return (
-      <section className="py-12 bg-gray-50">
-         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="heading text-center mb-12">
-               <div className="kicker text-gray-400 text-base uppercase tracking-wider mb-2 relative before:content-[''] before:inline-block before:h-0.5 before:w-12 before:bg-blue-500 before:align-middle before:mr-3 before:rounded after:content-[''] after:inline-block after:h-0.5 after:w-12 after:bg-blue-500 after:align-middle after:ml-3 after:rounded">
-                  Testimonials
-               </div>
-               <div className="title text-5xl md:text-6xl font-bold text-gray-800 -tracking-wide">
-                  What Our <span className="text-blue-600">Clients Says</span>
+      <motion.div
+         className="absolute inset-0"
+         style={{ y, x, scale, rotate, opacity, zIndex: N - i, transformOrigin: "50% 100%" }}
+      >
+         <ReviewCard t={t} />
+         <motion.div
+            className="pointer-events-none absolute inset-0 rounded-[32px] bg-hist-blue-50"
+            style={{ opacity: veil }}
+         />
+      </motion.div>
+   );
+};
+
+// Light HIST background: soft blue → white, blurred blue & yellow glows, dot grid
+const Backdrop = () => (
+   <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-b from-hist-blue-50 via-white to-hist-blue-50" />
+      <div className="absolute -left-40 top-1/4 h-[520px] w-[520px] rounded-full bg-hist-blue/20 blur-3xl" />
+      <div className="absolute -right-32 top-10 h-[420px] w-[420px] rounded-full bg-hist-yellow/25 blur-3xl" />
+      <div className="absolute bottom-0 left-1/2 h-[300px] w-[700px] -translate-x-1/2 rounded-full bg-hist-blue-200/40 blur-3xl" />
+      <div
+         className="absolute inset-0 opacity-60"
+         style={{
+            backgroundImage: "radial-gradient(rgba(80,105,177,0.18) 1px, transparent 1px)",
+            backgroundSize: "22px 22px",
+            maskImage: "radial-gradient(ellipse 70% 60% at 50% 50%, black, transparent 85%)",
+            WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 50% 50%, black, transparent 85%)",
+         }}
+      />
+   </div>
+);
+
+const Heading = () => (
+   <div className="relative z-20 text-center">
+      <div className="mb-3 inline-flex items-center rounded-full bg-hist-yellow px-4 py-1.5 text-sm font-semibold text-hist-blue sm:mb-4">
+         Testimonials
+      </div>
+      <h2 className="font-allstar text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl md:text-5xl">
+         What Our <span className="text-gradient">Clients Say</span>
+      </h2>
+      <p className="mx-auto mt-3 hidden max-w-2xl text-base text-gray-600 sm:block md:text-lg">
+         Real feedback from businesses across Nepal that trust HIST with their technology.
+      </p>
+   </div>
+);
+
+// ---------------------------------------------------------------------------------
+// Section
+// ---------------------------------------------------------------------------------
+const Testimonials = () => {
+   const reduceMotion = useReducedMotion();
+   const sectionRef = useRef<HTMLElement>(null);
+   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
+   const index = useTransform(scrollYProgress, progressToIndex);
+   const barWidth = useTransform(index, (v) => `${((v + 1) / N) * 100}%`);
+
+   const [active, setActive] = useState(0);
+   useMotionValueEvent(index, "change", (v) => setActive(Math.round(v)));
+
+   // Clicking a client photo scrolls to the spot where their card rests on top
+   const goTo = (i: number) => {
+      const el = sectionRef.current;
+      if (!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      const run = el.offsetHeight - window.innerHeight;
+      window.scrollTo({ top: top + indexToProgress(i) * run, behavior: "smooth" });
+   };
+
+   // Users who ask their device for less motion get a plain list
+   if (reduceMotion) {
+      return (
+         <section className="relative py-24">
+            <Backdrop />
+            <div className="container relative mx-auto px-4">
+               <Heading />
+               <div className="mt-16 grid gap-12 md:grid-cols-2 lg:grid-cols-3">
+                  {testimonials.map((t) => (
+                     <ReviewCard key={t.name} t={t} />
+                  ))}
                </div>
             </div>
+         </section>
+      );
+   }
 
-            <div 
-               ref={scrollContainerRef}
-               className="flex overflow-x-auto gap-6 pb-4 cursor-grab hide-scrollbar"
-               onMouseDown={handleMouseDown}
-               onMouseMove={handleMouseMove}
-               onMouseUp={handleMouseUp}
-               onMouseEnter={handleMouseEnter}
-               onMouseLeave={handleContainerMouseLeave}
-            >
-               {/* Duplicate testimonials for seamless looping */}
-               {[...testimonials, ...testimonials, ...testimonials].map((testimonial, index) => (
-                  <div 
-                     key={index} 
-                     className="card bg-white rounded-2xl p-7 border-2 border-blue-500 shadow-sm relative h-[450px] flex-shrink-0 w-[385px] flex flex-col"
-                  >
-                     <div className="top mb-4 flex-shrink-0">
-                        <div className="meta flex-shrink-0 min-w-0">
-                           <h3 className={`font-bold text-gray-800 m-0 ${isMobile ? 'text-lg' : 'text-xl'}`}>{testimonial.name}</h3>
-                           <p className={`text-gray-500 mt-1 m-0 ${isMobile ? 'text-sm' : 'text-base'}`}>{testimonial.role}</p>
-                        </div>
-                     </div>
-                     
-                     <div className="quote text-gray-600 leading-relaxed flex-1 overflow-hidden">
-                        <div className="h-full flex flex-col">
-                           <p className={`m-0 flex-grow ${isMobile ? 'text-sm' : 'text-base'}`}>{testimonial.content}</p>
-                        </div>
-                     </div>
+   return (
+      <section ref={sectionRef} className="relative" style={{ height: `${SECTION_HEIGHT_VH}vh` }}>
+         <div className="sticky top-0 h-screen overflow-hidden">
+            <Backdrop />
 
-                     <div className="rating-row flex items-center justify-between gap-3 mt-6 flex-shrink-0">
-                        <div className="stars flex gap-1.5 items-center" aria-hidden>
-                           {renderStars(testimonial.rating)}
-                        </div>
-                        <div className={`google flex items-center gap-2 text-gray-500 ${isMobile ? 'text-sm' : 'text-base'}`}>
-                           <svg width={isMobile ? "16" : "18"} height={isMobile ? "16" : "18"} viewBox="0 0 533.5 544.3">
-                              <path fill="#4285F4" d="M533.5 278.4c0-17.8-1.6-35.1-4.7-51.8H272v98.1h146.9c-6.3 33.9-25.2 62.6-53.7 81.7v67.8h86.6c50.6-46.6 81.7-115.2 81.7-195.8z"/>
-                              <path fill="#34A853" d="M272 544.3c72.6 0 133.6-24.1 178.1-65.4l-86.6-67.8c-24.1 16.2-55 25.6-91.5 25.6-70.4 0-130-47.5-151.4-111.3H34.2v69.8C78.2 487.2 167 544.3 272 544.3z"/>
-                              <path fill="#FBBC05" d="M120.6 327.6c-8.9-26.2-8.9-54.4 0-80.6V177.2H34.2c-38.3 76.6-38.3 168.9 0 245.5l86.4-69.8z"/>
-                              <path fill="#EA4335" d="M272 109.7c39.5 0 75 13.6 102.9 40.3l77.1-77.1C405.7 24.6 345.7 0 272 0 167 0 78.2 57.1 34.2 143.8l86.4 69.8C142 157.2 201.6 109.7 272 109.7z"/>
-                           </svg>
-                           <span className={isMobile ? 'hidden' : 'inline'}>(Google Review)</span>
-                        </div>
+            {/* pt leaves room for the site's sticky header */}
+            <div className="relative flex h-full flex-col items-center justify-center gap-12 px-4 pb-6 pt-20 sm:gap-14">
+               <Heading />
+
+               {/* Card deck — centred */}
+               <div className="relative h-[clamp(350px,48vh,410px)] w-full max-w-[720px]">
+                  {testimonials.map((t, i) => (
+                     <DeckCard key={t.name} t={t} i={i} index={index} />
+                  ))}
+               </div>
+
+               {/* Counter, client photos, progress */}
+               <div className="relative z-20 flex w-full max-w-[720px] flex-col items-center gap-4">
+                  <div className="flex items-center gap-4 sm:gap-6">
+                     <span className="w-14 text-right font-allstar text-lg font-bold tabular-nums text-hist-blue">
+                        {pad(active + 1)}
+                     </span>
+                     <div className="flex items-center gap-1.5 sm:gap-2.5">
+                        {testimonials.map((t, i) => (
+                           <button
+                              key={t.name}
+                              type="button"
+                              onClick={() => goTo(i)}
+                              aria-label={`Show review from ${t.name}`}
+                              aria-current={i === active}
+                              className={`rounded-full p-[2px] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hist-blue ${
+                                 i === active
+                                    ? "scale-110 ring-2 ring-hist-yellow"
+                                    : "opacity-50 grayscale hover:opacity-90 hover:grayscale-0"
+                              }`}
+                           >
+                              <Avatar t={t} size={36} />
+                           </button>
+                        ))}
                      </div>
+                     <span className="w-14 font-allstar text-lg font-bold tabular-nums text-gray-400">{pad(N)}</span>
                   </div>
-               ))}
+                  <div className="h-1 w-48 overflow-hidden rounded-full bg-hist-blue-100 sm:w-64">
+                     <motion.div className="h-full rounded-full bg-hist-gradient" style={{ width: barWidth }} />
+                  </div>
+               </div>
             </div>
          </div>
       </section>

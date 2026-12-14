@@ -1,5 +1,5 @@
 // ServiceDetail.tsx
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
@@ -20,13 +20,20 @@ import {
    Smartphone,
 } from "lucide-react";
 import { services } from "@/data/services";
+import PricingPlans from "@/components/PricingPlans";
 
 const ServiceDetail = () => {
    const { serviceId } = useParams();
    const service = services.find((s) => s.id === serviceId);
 
+   // If a photo link fails to load, fall back to the icon box instead of showing a broken image
+   const [headerImgFailed, setHeaderImgFailed] = useState(false);
+   const [teamImgFailed, setTeamImgFailed] = useState(false);
+
    useEffect(() => {
       window.scrollTo(0, 0);
+      setHeaderImgFailed(false);
+      setTeamImgFailed(false);
    }, [serviceId]);
 
    if (!service) {
@@ -107,50 +114,63 @@ const ServiceDetail = () => {
                   </div>
 
                   <div className="relative h-96 rounded-2xl overflow-hidden shadow-xl">
-                     <div
-                        className={`absolute inset-0 bg-gradient-to-r ${
+                     {service.image && !headerImgFailed ? (
+                        <>
+                           {/* photo, darkened with HIST blue so the cards on top stay readable */}
+                           <img
+                              src={service.image}
+                              alt={service.title}
+                              className="absolute inset-0 w-full h-full object-cover"
+                              onError={() => setHeaderImgFailed(true)}
+                           />
+                           {/* light tint only at the bottom, so the photo stays clear and the chips stay readable */}
+                           <div className="absolute inset-0 bg-gradient-to-t from-hist-blue-900/75 via-hist-blue-900/10 to-transparent"></div>
+                        </>
+                     ) : (
+                        <div className="absolute inset-0 bg-gradient-to-r from-hist-blue-500/20 to-hist-blue-300/20 rounded-2xl"></div>
+                     )}
+                     {(() => {
+                        const items =
                            serviceId === "seo"
-                              ? "from-hist-blue-500/20 to-hist-blue-300/20"
-                              : "from-hist-blue-500/20 to-hist-blue-300/20"
-                        } rounded-2xl`}
-                     ></div>
-                     <div className="absolute inset-0 flex items-center justify-center">
-                        {serviceId === "seo" ? (
-                           <div className="grid grid-cols-3 gap-4">
-                              <div className="bg-white/80 p-4 rounded-lg shadow-lg">
-                                 <Search className="h-12 w-12 text-hist-blue-600 mx-auto mb-2" />
-                                 <h3 className="font-bold text-center">Keyword Research</h3>
-                              </div>
-                              <div className="bg-white/80 p-4 rounded-lg shadow-lg">
-                                 <Globe className="h-12 w-12 text-hist-blue-600 mx-auto mb-2" />
-                                 <h3 className="font-bold text-center">On-Page SEO</h3>
-                              </div>
-                              <div className="bg-white/80 p-4 rounded-lg shadow-lg">
-                                 <BarChart2 className="h-12 w-12 text-hist-blue-600 mx-auto mb-2" />
-                                 <h3 className="font-bold text-center">Analytics</h3>
-                              </div>
+                              ? [
+                                   { Icon: Search, label: "Keyword Research" },
+                                   { Icon: Globe, label: "On-Page SEO" },
+                                   { Icon: BarChart2, label: "Analytics" },
+                                ]
+                              : [
+                                   { Icon: Smartphone, label: "Social Media" },
+                                   { Icon: Mail, label: "Email Marketing" },
+                                   { Icon: PieChart, label: "Analytics" },
+                                   { Icon: Target, label: "PPC Ads" },
+                                ];
+                        const hasPhoto = !!service.image && !headerImgFailed;
+                        return hasPhoto ? (
+                           // With a photo: small chips in a row along the bottom
+                           <div className="absolute inset-x-0 bottom-0 flex flex-wrap justify-center gap-2 p-4 sm:gap-3 sm:p-5">
+                              {items.map(({ Icon, label }) => (
+                                 <div
+                                    key={label}
+                                    className="flex items-center gap-2 rounded-full bg-white/95 px-3 py-2 text-sm font-semibold text-hist-blue-800 shadow-lg backdrop-blur-sm transition-transform duration-300 hover:-translate-y-1 sm:px-4"
+                                 >
+                                    <Icon className="h-4 w-4 text-hist-blue-600 sm:h-5 sm:w-5" />
+                                    {label}
+                                 </div>
+                              ))}
                            </div>
                         ) : (
-                           <div className="grid grid-cols-2 gap-4">
-                              <div className="bg-white/80 p-4 rounded-lg shadow-lg">
-                                 <Smartphone className="h-12 w-12 text-hist-blue-600 mx-auto mb-2" />
-                                 <h3 className="font-bold text-center">Social Media</h3>
-                              </div>
-                              <div className="bg-white/80 p-4 rounded-lg shadow-lg">
-                                 <Mail className="h-12 w-12 text-hist-blue-600 mx-auto mb-2" />
-                                 <h3 className="font-bold text-center">Email Marketing</h3>
-                              </div>
-                              <div className="bg-white/80 p-4 rounded-lg shadow-lg">
-                                 <PieChart className="h-12 w-12 text-hist-blue-600 mx-auto mb-2" />
-                                 <h3 className="font-bold text-center">Analytics</h3>
-                              </div>
-                              <div className="bg-white/80 p-4 rounded-lg shadow-lg">
-                                 <Target className="h-12 w-12 text-hist-blue-600 mx-auto mb-2" />
-                                 <h3 className="font-bold text-center">PPC Ads</h3>
+                           // Without a photo: the original icon cards in the middle
+                           <div className="absolute inset-0 flex items-center justify-center p-4">
+                              <div className={`grid gap-4 ${items.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
+                                 {items.map(({ Icon, label }) => (
+                                    <div key={label} className="bg-white/90 p-4 rounded-xl shadow-lg">
+                                       <Icon className="h-12 w-12 text-hist-blue-600 mx-auto mb-2" />
+                                       <h3 className="font-bold text-center">{label}</h3>
+                                    </div>
+                                 ))}
                               </div>
                            </div>
-                        )}
-                     </div>
+                        );
+                     })()}
                   </div>
                </div>
             ) : (
@@ -395,16 +415,27 @@ const ServiceDetail = () => {
                )}
             </div>
 
+            {/* Pricing (only for services that have `pricing` in src/data/services.ts, e.g. SEO) */}
+            {service.pricing && service.pricing.length > 0 && (
+               <PricingPlans
+                  plans={service.pricing}
+                  kicker={`${service.title} Pricing`}
+                  title="Our Pricing"
+                  subtitle={`Simple monthly ${service.title} plans. Pick the one that fits your goals — we'll tailor it to your business.`}
+               />
+            )}
+
             {/* Why Choose HIST Section - Different for marketing */}
             <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
-               {!isMarketingService && (
+               {(!isMarketingService || (service.teamImage && !teamImgFailed)) && (
                   <div className="relative h-96 rounded-2xl overflow-hidden shadow-xl">
-                     {service.teamImage ? (
+                     {service.teamImage && !teamImgFailed ? (
                         <img
                            src={service.teamImage}
                            alt={`HIST team working on ${service.title}`}
                            className="absolute inset-0 w-full h-full object-cover"
                            loading="lazy"
+                           onError={() => setTeamImgFailed(true)}
                         />
                      ) : (
                         <>
@@ -450,16 +481,8 @@ const ServiceDetail = () => {
                </div>
             </div>
 
-            {/* Trusted Partner Section - Different for marketing */}
-            <div
-               className={`rounded-3xl p-8 text-white mb-16 ${
-                  isMarketingService
-                     ? serviceId === "seo"
-                        ? "bg-gradient-to-r from-hist-blue-600 to-hist-blue-800"
-                        : "bg-gradient-to-r from-hist-blue-600 to-hist-blue-800"
-                     : "bg-gradient-to-r from-hist-blue to-hist-blue-dark"
-               }`}
-            >
+            {/* Trusted Partner Section */}
+            <div className="rounded-3xl p-8 text-white mb-16 bg-gradient-to-r from-hist-blue-600 to-hist-blue-800">
                <div className="grid md:grid-cols-2 gap-8 items-center">
                   <div>
                      <h2 className="text-3xl font-bold mb-6">Your Trusted Partner from Start to Finish</h2>

@@ -256,8 +256,8 @@ const Header = () => {
                         </div>
                      ))}
                   </nav>
+                  <div className="ml-1 w-px h-6 bg-gray-200" aria-hidden="true"></div>
                   <Search />
-                  <div className="ml-3 w-px h-6 bg-gray-200"></div>
                </div>
 
                {/* Search, CTA Button & Mobile Menu Toggle */}

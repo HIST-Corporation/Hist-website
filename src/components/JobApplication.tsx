@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { openPositions } from "@/data/jobs";
 
 const selectClass =
-   "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+   "career-select flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 pr-10 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
 /* A titled block of the form, e.g. "Personal Information" */
 const FormSection = ({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) => (

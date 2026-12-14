@@ -128,7 +128,7 @@ const Industries = () => {
                style={{ animationDelay: "0.9s" }}
             >
                <div className="text-center hover:scale-105 transition-transform">
-                  <div className="text-2xl sm:text-3xl font-bold text-purple-600 mb-2">20+</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-purple-600 mb-2">3+</div>
                   <div className="text-gray-600 text-sm sm:text-base">Total Projects</div>
                </div>
                <div className="text-center hover:scale-105 transition-transform">
