@@ -22,12 +22,30 @@ export interface Service {
       description: string;
    }[];
    partnerDescription: string;
+   /** Optional pricing plans, shown above "What Makes HIST the Right Team" on the detail page */
+   pricing?: PricingPlan[];
+}
+
+export interface PricingPlan {
+   name: string;
+   description: string;
+   /** Shown exactly as written, e.g. "NPR 25,000" */
+   price: string;
+   /** e.g. "/month" */
+   period: string;
+   features: string[];
+   /** Highlighted card with the "Most Popular" badge */
+   popular?: boolean;
 }
 
 
 export const services: Service[] = [
    {
       id: "seo",
+      // Real photos from Unsplash (free licence): Justin Morgan — Google Search Console on a monitor;
+      // ThisisEngineering — engineer at his desk. Replace with your own, e.g. "/images/services/seo.jpg".
+      image: "https://images.unsplash.com/photo-1625296276703-3fbc924f07b5?auto=format&fit=crop&w=1200&q=80",
+      teamImage: "https://images.unsplash.com/photo-1705579610009-bce60790838c?auto=format&fit=crop&w=1200&q=80",
       icon: Search,
       title: "SEO",
       shortDescription: "Improve your online visibility and organic search rankings.",
@@ -76,9 +94,67 @@ export const services: Service[] = [
       ],
       partnerDescription:
          "Partner with us for SEO that drives real business growth. Our data-driven approach combines technical expertise with creative content strategy to position your brand at the top of search results.",
+      // Prices and features: edit freely — they are shown exactly as written here.
+      pricing: [
+         {
+            name: "Essential SEO",
+            description: "Perfect for startups and small businesses looking to establish their online presence.",
+            price: "NPR 25,000",
+            period: "/month",
+            features: [
+               "Website SEO Audit",
+               "Keyword Research",
+               "Technical SEO",
+               "Meta Title & Description Optimization",
+               "On-page SEO",
+               "XML Sitemap Setup",
+               "Robots.txt Optimization",
+               "Google Search Console Setup",
+               "Google Analytics Setup",
+            ],
+         },
+         {
+            name: "Business SEO",
+            description: "Our most popular package for businesses looking to grow their organic traffic.",
+            price: "NPR 55,000",
+            period: "/month",
+            popular: true,
+            features: [
+               "Everything in Essential SEO, plus",
+               "Advanced Technical SEO",
+               "Internal Linking Optimization",
+               "Keyword Mapping",
+               "Content Optimization",
+               "Competitor Analysis",
+               "Core Web Vitals Optimization",
+               "Local SEO",
+               "Monthly SEO Strategy Review",
+            ],
+         },
+         {
+            name: "Enterprise SEO",
+            description: "Complete SEO solution for businesses targeting competitive markets and long-term growth.",
+            price: "NPR 75,000",
+            period: "/month",
+            features: [
+               "Everything in Business SEO, plus",
+               "Entity SEO",
+               "AI Content Strategy",
+               "Topic Cluster Planning",
+               "Pillar Page Strategy",
+               "SEO Blog Writing",
+               "AI Image Creation",
+               "Advanced Schema Markup",
+               "Hreflang Implementation",
+            ],
+         },
+      ],
    },
    {
       id: "digital-marketing",
+      // Real photos from Unsplash (free licence): SumUp — phone and laptop; Ben Spray — digital marketing team at work.
+      image: "https://images.unsplash.com/photo-1726066012749-f81bf4422d4e?auto=format&fit=crop&w=1200&q=80",
+      teamImage: "https://images.unsplash.com/photo-1636647677481-f134fda3f408?auto=format&fit=crop&w=1200&q=80",
       icon: BarChart2,
       title: "Digital Marketing",
       shortDescription: "Reach your audience across digital channels with targeted campaigns.",
