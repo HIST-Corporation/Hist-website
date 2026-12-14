@@ -357,7 +357,7 @@ const Services = () => {
             <span className="rounded-full bg-hist-gradient px-8 py-3.5 font-semibold text-white transition-shadow group-hover:shadow-lg">
                Get in Touch
             </span>
-            <span className="-ml-1 flex h-[52px] w-[52px] items-center justify-center rounded-full border-2 border-hist-blue/40 text-hist-blue transition-transform group-hover:translate-x-1">
+            <span className="ml-2 flex h-[52px] w-[52px] items-center justify-center rounded-full border-2 border-hist-blue/40 text-hist-blue transition-transform group-hover:translate-x-1">
                <ArrowRight className="h-5 w-5" />
             </span>
          </Link>
