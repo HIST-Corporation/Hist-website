@@ -203,6 +203,53 @@ export const services: Service[] = [
       ],
       partnerDescription:
          "We become your strategic marketing partner, combining creative storytelling with analytical rigor to deliver campaigns that generate leads and revenue. We manage the complexity so you can focus on growth.",
+      pricing: [
+         {
+            name: "Starter Marketing",
+            description: "A practical monthly plan for small businesses building their digital presence.",
+            price: "NPR 20,000",
+            period: "/month",
+            features: [
+               "Digital marketing strategy",
+               "Social media management for 1 platform",
+               "8 branded posts per month",
+               "Paid campaign setup for 1 channel",
+               "Monthly performance report",
+               "Advertising spend billed separately",
+            ],
+         },
+         {
+            name: "Growth Marketing",
+            description: "A multi-channel plan for businesses ready to reach and convert more customers.",
+            price: "NPR 45,000",
+            period: "/month",
+            popular: true,
+            features: [
+               "Everything in Starter Marketing, plus",
+               "Social media management for up to 2 platforms",
+               "12 branded posts per month",
+               "Paid campaign management on up to 2 channels",
+               "Audience and competitor research",
+               "Conversion tracking and monthly report",
+               "Advertising spend billed separately",
+            ],
+         },
+         {
+            name: "Scale Marketing",
+            description: "A comprehensive campaign and content plan for ambitious, growing businesses.",
+            price: "NPR 85,000",
+            period: "/month",
+            features: [
+               "Everything in Growth Marketing, plus",
+               "Social media management for up to 3 platforms",
+               "20 branded posts per month",
+               "Campaign testing and ongoing optimization",
+               "Email marketing campaign support",
+               "Detailed monthly strategy review",
+               "Advertising spend billed separately",
+            ],
+         },
+      ],
    },
 
    {

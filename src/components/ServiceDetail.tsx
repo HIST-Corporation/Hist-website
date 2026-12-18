@@ -13,6 +13,11 @@ import {
    Layers,
    TrendingUp,
    Shield,
+   Award,
+   Sprout,
+   Megaphone,
+   Wallet,
+   Timer,
    Users,
    PieChart,
    Globe,
@@ -345,17 +350,90 @@ const ServiceDetail = () => {
                )}
             </div>
 
-            {/* Benefits Section - Enhanced for marketing */}
-            <div
-               className={`rounded-3xl shadow-lg p-8 mb-16 ${
-                  isMarketingService ? "bg-white border border-gray-100" : "bg-white border border-gray-100"
-               }`}
-            >
-               <h2
-                  className={`text-3xl font-bold mb-8 text-center ${
-                     isMarketingService ? (serviceId === "seo" ? "text-hist-blue-800" : "text-hist-blue-800") : "text-gray-900"
-                  }`}
-               >
+            {/* SEO benefits dashboard */}
+            {isMarketingService ? (
+               <section className="mb-16 overflow-hidden rounded-[2rem] border border-hist-blue-100 bg-gradient-to-br from-[#f5f7ff] via-white to-[#eef2ff] p-6 shadow-xl shadow-hist-blue-900/10 sm:p-10 lg:p-12">
+                  <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+                     <div className="text-center lg:text-left">
+                        <div className="mb-4 inline-flex items-center gap-3 text-sm font-semibold text-hist-blue-700">
+                           <span className="h-px w-10 bg-hist-blue-300" />
+                           <span className="rounded-full bg-hist-blue-100/80 px-4 py-2">Why Choose Us</span>
+                           <span className="h-px w-10 bg-hist-blue-300" />
+                        </div>
+                        <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+                           Benefits of Our <span className="text-hist-blue-600">{serviceId === "seo" ? "SEO" : "Digital Marketing"}</span>
+                        </h2>
+                        <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg lg:mx-0">
+                           {serviceId === "seo"
+                              ? "Get more visibility, attract the right audience, and grow your business with our proven SEO strategies."
+                              : "Strategic digital marketing solutions to grow your brand, attract more customers, and achieve your business goals."}
+                        </p>
+                     </div>
+                     <div className="relative mx-auto flex h-52 w-full max-w-md items-center justify-center rounded-[2rem] bg-gradient-to-br from-hist-blue-100 via-white to-indigo-100 p-6">
+                        <div className="absolute right-8 top-5 h-24 w-24 rounded-full bg-hist-blue-200/40 blur-2xl" />
+                        <div className="relative flex h-36 w-full max-w-xs items-end justify-center gap-3 rounded-2xl border border-white bg-white/90 px-8 pb-5 pt-7 shadow-xl shadow-hist-blue-900/10">
+                           {["h-8", "h-12", "h-16", "h-20"].map((height, i) => (
+                              <div key={i} className={`w-8 rounded-t-md bg-gradient-to-t from-hist-blue-700 to-hist-blue-400 ${height}`} />
+                           ))}
+                           <div className="absolute left-8 right-8 top-5 flex items-center justify-between text-hist-blue-600">
+                              <TrendingUp className="h-7 w-7" />
+                              <span className="rounded-full bg-hist-blue-50 px-3 py-1 text-xs font-bold">{serviceId === "seo" ? "SEO" : "GROWTH"}</span>
+                           </div>
+                        </div>
+                        {serviceId === "seo" ? (
+                           <Search className="absolute bottom-8 right-8 h-10 w-10 rotate-[-15deg] text-hist-blue-700" />
+                        ) : (
+                           <Megaphone className="absolute bottom-8 right-8 h-11 w-11 rotate-[-12deg] text-hist-blue-700" />
+                        )}
+                     </div>
+                  </div>
+
+                  <div className="mt-9 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                     {(serviceId === "seo" ? [
+                        { title: "Increase organic traffic", description: "Bring more people to your website naturally.", icon: TrendingUp },
+                        { title: "Build brand credibility", description: "Establish trust and authority in your industry.", icon: Award },
+                        { title: "Achieve higher ROI", description: "Get better results with a cost-effective strategy.", icon: Shield },
+                        { title: "Long-term sustainable results", description: "Enjoy lasting growth, not just short-term gains.", icon: Sprout },
+                        { title: "Target users at the moment of intent", description: "Reach people actively searching for your services.", icon: Target },
+                     ] : [
+                        { title: "Targeted Reach", description: "Reach the right audience with precision.", icon: Target },
+                        { title: "Measurable Performance", description: "Track real results and see your growth.", icon: Users },
+                        { title: "Cost-Effective Growth", description: "Get maximum value for your marketing budget.", icon: Wallet },
+                        { title: "Real-Time Optimization", description: "Improve performance with data-driven insights.", icon: Timer },
+                        { title: "Multi-Channel Approach", description: "Grow your brand across multiple platforms.", icon: Smartphone },
+                     ]).map(({ title, description, icon: BenefitIcon }) => (
+                        <article key={title} className="group relative rounded-3xl border border-hist-blue-100 border-l-4 border-l-hist-blue-500 bg-white/90 p-5 shadow-md shadow-hist-blue-900/5 transition hover:-translate-y-1 hover:shadow-xl">
+                           <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-hist-blue-100 text-hist-blue-700 transition group-hover:bg-hist-blue-600 group-hover:text-white">
+                              <BenefitIcon className="h-7 w-7" />
+                           </div>
+                           <h3 className="pr-7 text-lg font-bold leading-snug text-slate-900">{title}</h3>
+                           <p className="mt-2 pr-7 text-sm leading-relaxed text-slate-600">{description}</p>
+                           <span className="absolute bottom-5 right-5 flex h-9 w-9 items-center justify-center rounded-full bg-hist-blue-50 text-hist-blue-700 transition group-hover:bg-hist-blue-600 group-hover:text-white">
+                              <ArrowRight className="h-5 w-5" />
+                           </span>
+                        </article>
+                     ))}
+                     <div className="flex flex-col justify-center gap-5 rounded-3xl bg-gradient-to-r from-hist-blue-100 to-indigo-100 p-6 sm:col-span-2 sm:flex-row sm:items-center xl:col-span-3">
+                        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white text-hist-blue-600 shadow-sm">
+                           <TrendingUp className="h-9 w-9" />
+                        </div>
+                        <div className="flex-1">
+                           <h3 className="text-2xl font-bold text-slate-900">
+                              {serviceId === "seo" ? <>Grow Faster with <span className="text-hist-blue-600">SEO</span></> : <>Grow Your Business <span className="text-hist-blue-600">Faster</span></>}
+                           </h3>
+                           <p className="mt-1 text-slate-600">
+                              {serviceId === "seo" ? "Let’s turn search into real business growth." : "Let’s create a winning digital strategy together."}
+                           </p>
+                        </div>
+                        <Button asChild className="shrink-0 rounded-full bg-hist-blue-800 px-6 text-white hover:bg-hist-blue-700">
+                           <Link to="/contact">Get Started <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                        </Button>
+                     </div>
+                  </div>
+               </section>
+            ) : (
+            <div className="rounded-3xl border border-gray-100 bg-white p-8 shadow-lg mb-16">
+               <h2 className="mb-8 text-center text-3xl font-bold text-hist-blue-800">
                   Benefits of Our {service.title}
                </h2>
 
@@ -414,6 +492,7 @@ const ServiceDetail = () => {
                   </div>
                )}
             </div>
+            )}
 
             {/* Pricing (only for services that have `pricing` in src/data/services.ts, e.g. SEO) */}
             {service.pricing && service.pricing.length > 0 && (
@@ -482,7 +561,7 @@ const ServiceDetail = () => {
             </div>
 
             {/* Trusted Partner Section */}
-            <div className="rounded-3xl p-8 text-white mb-16 bg-gradient-to-r from-hist-blue-600 to-hist-blue-800">
+            <div className="rounded-3xl p-8 text-white mb-16 bg-gray-900">
                <div className="grid md:grid-cols-2 gap-8 items-center">
                   <div>
                      <h2 className="text-3xl font-bold mb-6">Your Trusted Partner from Start to Finish</h2>

@@ -66,7 +66,7 @@ const JobApplication = () => {
    return (
       <section className="py-16 bg-gray-50 min-h-screen">
          <div className="max-w-4xl mx-auto px-4">
-            <Link to="/careers" className="text-hist-blue hover:underline inline-flex items-center text-sm mb-6">
+            <Link to="/careers" className="mt-2 mb-1 inline-flex items-center text-sm text-hist-blue hover:underline">
                <ArrowLeft className="w-4 h-4 mr-1" />
                Back to careers
             </Link>
@@ -293,7 +293,7 @@ const JobApplication = () => {
                            <input type="checkbox" required className="mt-1 h-4 w-4 accent-hist-blue" />
                            <span>
                               I confirm that the information provided in this application is true and complete to the best
-                              of my knowledge. <span className="text-red-500">*</span>
+                              of my knowledge<span className="text-red-500">*</span>.
                            </span>
                         </label>
                         <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
