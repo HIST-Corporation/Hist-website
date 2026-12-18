@@ -142,7 +142,7 @@ const Avatar = ({ t, size }: { t: Testimonial; size: number }) => {
 };
 
 const Stars = ({ count }: { count: number }) => (
-   <div className="flex justify-center gap-1" aria-label={`${count} out of 5 stars`}>
+   <div className="absolute bottom-6 right-8 flex gap-1" aria-label={`${count} out of 5 stars`}>
       {Array.from({ length: 5 }).map((_, i) => (
          <svg key={i} viewBox="0 0 24 24" width={20} height={20} aria-hidden>
             <path
@@ -154,27 +154,13 @@ const Stars = ({ count }: { count: number }) => (
    </div>
 );
 
-const QuoteBadge = () => (
-   <div className="absolute -top-7 left-1/2 flex h-14 w-14 -translate-x-1/2 items-center justify-center rounded-2xl bg-hist-yellow shadow-lg shadow-hist-yellow/30">
-      <svg width="26" height="20" viewBox="0 0 44 34" aria-hidden>
-         <path
-            fill="#3D4F8A"
-            d="M0 34V20.4C0 8.9 6.2 2.1 17.2 0l1.9 4.6C13 6.5 10 10.3 9.6 15.4H18V34H0Zm25.4 0V20.4C25.4 8.9 31.6 2.1 42.6 0l1.4 4.6c-6.1 1.9-9.1 5.7-9.5 10.8H44V34H25.4Z"
-         />
-      </svg>
-   </div>
-);
-
 // The review card — everything centred
 const ReviewCard = ({ t }: { t: Testimonial }) => (
    <article className="relative flex h-full flex-col items-center justify-center rounded-[32px] border border-hist-blue-100 bg-white px-6 pb-8 pt-12 text-center shadow-[0_30px_70px_-25px_rgba(61,79,138,0.45)] sm:px-12">
-      <QuoteBadge />
       <div className="absolute inset-x-10 top-0 h-1 rounded-b-full bg-gradient-to-r from-hist-blue via-hist-blue-light to-hist-yellow" />
 
-      <Stars count={t.rating} />
-
       <blockquote className="mt-5 line-clamp-7 max-w-[560px] text-[15px] font-medium sm:line-clamp-6 leading-relaxed text-gray-800 sm:text-xl sm:leading-relaxed">
-         “{t.content}”
+         {t.content}
       </blockquote>
 
       <div className="mt-7 flex items-center gap-4">
@@ -186,6 +172,7 @@ const ReviewCard = ({ t }: { t: Testimonial }) => (
             <div className="text-sm font-medium text-hist-blue">{t.role}</div>
          </div>
       </div>
+      <Stars count={t.rating} />
    </article>
 );
 
