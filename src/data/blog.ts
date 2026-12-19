@@ -62,7 +62,7 @@ export const blogArticles = [
       <p class="text-lg text-gray-700 leading-relaxed mb-5">The journey from text-based networks to immersive digital realities has profoundly reshaped our world. Social media is no longer merely a tool; it is a fundamental part of modern life. While it has brought both incredible opportunities and significant challenges, its future trajectory, steered by AI, VR, and a growing emphasis on ethical responsibility, promises to be even more revolutionary.</p>
       <p class="text-lg text-gray-700 leading-relaxed mb-5">What are your thoughts on where social media is headed and its impact on our lives? Feel free to share your perspective below.</p>
     `,
-      image: "/blog/social-media-evolution.svg",
+      image: "/blog/social-media-evolution.jpg",
       author: {
          name: "Om Prakash Bhushal",
          role: "CEO, HIST",
@@ -144,11 +144,11 @@ export const blogArticles = [
       <p class="text-lg text-gray-700 leading-relaxed mb-5">In the end, the future of sustainable tech is a mix of innovation and responsibility. It's not about slowing down progress; it's about steering it toward a future where technology improves our lives without harming our planet.</p>
       <p class="text-lg text-gray-700 leading-relaxed mb-5">So, let’s continue to build and create—not just for faster, smarter systems, but for a cleaner, greener Earth.</p>
     `,
-      image: "/blog/sustainable-tech.svg",
+      image: "/blog/sustainable-tech.jpg",
       author: {
          name: "Aum Bhushal",
          role: "Tech Writer",
-         avatar: "/placeholder.svg",
+         avatar: "",
          bio: "Aum Bhushal is a tech writer, environmental enthusiast and advocate for green innovation.",
          social: {},
       },
@@ -309,7 +309,7 @@ The correct page hierarchy is also crucial ńfor UX (user experience). It should
       <div class="mt-4"></div>
       <p>Performance optimization should be built into your development process from the start. Utilize React's built-in optimization features and consider implementing code splitting and lazy loading.</p>
     `,
-      image: "/react-code-editor.png",
+      image: "/blog/scalable-react.jpg",
       author: {
          name: "David Kim",
          role: "React Specialist",

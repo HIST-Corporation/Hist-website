@@ -64,9 +64,9 @@ const JobApplication = () => {
    };
 
    return (
-      <section className="py-16 bg-gray-50 min-h-screen">
+      <section className="pt-28 pb-16 bg-gray-50 min-h-screen">
          <div className="max-w-4xl mx-auto px-4">
-            <Link to="/careers" className="mt-2 mb-1 inline-flex items-center text-sm text-hist-blue hover:underline">
+            <Link to="/careers" className="mb-4 inline-flex items-center text-sm text-hist-blue hover:underline">
                <ArrowLeft className="w-4 h-4 mr-1" />
                Back to careers
             </Link>

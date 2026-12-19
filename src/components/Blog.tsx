@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
-import AuthorCard from "./AuthorCard";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { getInitials } from "@/lib/utils";
 import { blogArticles } from "@/data/blog";
 
 const Blog = () => {
@@ -83,11 +84,12 @@ const Blog = () => {
                               </h3>
                               <p className="text-gray-600 mb-4 flex-grow">{article.excerpt}</p>
                               <div className="flex items-center mt-auto">
-                                 <img
-                                    src={article.author.avatar}
-                                    alt={article.author.name}
-                                    className="w-8 h-8 rounded-full mr-2"
-                                 />
+                                 <Avatar className="w-8 h-8 mr-2">
+                                    <AvatarImage src={article.author.avatar || undefined} alt={article.author.name} />
+                                    <AvatarFallback className="bg-hist-blue text-white text-xs">
+                                       {getInitials(article.author.name)}
+                                    </AvatarFallback>
+                                 </Avatar>
                                  <span className="text-sm font-medium text-gray-700">{article.author.name}</span>
                               </div>
                            </div>
