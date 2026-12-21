@@ -42,9 +42,8 @@ export interface PricingPlan {
 export const services: Service[] = [
    {
       id: "seo",
-      // Real photos from Unsplash (free licence): Justin Morgan — Google Search Console on a monitor;
-      // ThisisEngineering — engineer at his desk. Replace with your own, e.g. "/images/services/seo.jpg".
-      image: "https://images.unsplash.com/photo-1625296276703-3fbc924f07b5?auto=format&fit=crop&w=1200&q=80",
+      // image: custom HIST illustration. teamImage: Unsplash (free licence), ThisisEngineering — engineer at his desk.
+      image: "/images/services/seo.jpg",
       teamImage: "https://images.unsplash.com/photo-1705579610009-bce60790838c?auto=format&fit=crop&w=1200&q=80",
       icon: Search,
       title: "SEO",

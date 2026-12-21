@@ -357,7 +357,7 @@ const ServiceDetail = () => {
                      <div className="text-center lg:text-left">
                         <div className="mb-4 inline-flex items-center gap-3 text-sm font-semibold text-hist-blue-700">
                            <span className="h-px w-10 bg-hist-blue-300" />
-                           <span className="rounded-full bg-hist-blue-100/80 px-4 py-2">Why Choose Us</span>
+                           <span className="rounded-full bg-hist-yellow px-4 py-2 text-hist-blue">Why Choose Us</span>
                            <span className="h-px w-10 bg-hist-blue-300" />
                         </div>
                         <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
@@ -402,15 +402,12 @@ const ServiceDetail = () => {
                         { title: "Real-Time Optimization", description: "Improve performance with data-driven insights.", icon: Timer },
                         { title: "Multi-Channel Approach", description: "Grow your brand across multiple platforms.", icon: Smartphone },
                      ]).map(({ title, description, icon: BenefitIcon }) => (
-                        <article key={title} className="group relative rounded-3xl border border-hist-blue-100 border-l-4 border-l-hist-blue-500 bg-white/90 p-5 shadow-md shadow-hist-blue-900/5 transition hover:-translate-y-1 hover:shadow-xl">
+                        <article key={title} className="group rounded-3xl border border-hist-blue-100 bg-white/90 p-5 shadow-md shadow-hist-blue-900/5 transition hover:-translate-y-1 hover:shadow-xl">
                            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-hist-blue-100 text-hist-blue-700 transition group-hover:bg-hist-blue-600 group-hover:text-white">
                               <BenefitIcon className="h-7 w-7" />
                            </div>
-                           <h3 className="pr-7 text-lg font-bold leading-snug text-slate-900">{title}</h3>
-                           <p className="mt-2 pr-7 text-sm leading-relaxed text-slate-600">{description}</p>
-                           <span className="absolute bottom-5 right-5 flex h-9 w-9 items-center justify-center rounded-full bg-hist-blue-50 text-hist-blue-700 transition group-hover:bg-hist-blue-600 group-hover:text-white">
-                              <ArrowRight className="h-5 w-5" />
-                           </span>
+                           <h3 className="text-lg font-bold leading-snug text-slate-900">{title}</h3>
+                           <p className="mt-2 text-sm leading-relaxed text-slate-600">{description}</p>
                         </article>
                      ))}
                      <div className="flex flex-col justify-center gap-5 rounded-3xl bg-gradient-to-r from-hist-blue-100 to-indigo-100 p-6 sm:col-span-2 sm:flex-row sm:items-center xl:col-span-3">

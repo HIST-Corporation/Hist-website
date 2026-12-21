@@ -154,16 +154,20 @@ const Stars = ({ count }: { count: number }) => (
    </div>
 );
 
-// The review card — everything centred
-const ReviewCard = ({ t }: { t: Testimonial }) => (
+// The review card — everything centred. A review too long for the card scrolls inside it;
+// the styled scrollbar stays visible so it is clear there is more to read.
+const ReviewCard = ({ t, focusable = true }: { t: Testimonial; focusable?: boolean }) => (
    <article className="relative flex h-full flex-col items-center justify-center rounded-[32px] border border-hist-blue-100 bg-white px-6 pb-8 pt-12 text-center shadow-[0_30px_70px_-25px_rgba(61,79,138,0.45)] sm:px-12">
       <div className="absolute inset-x-10 top-0 h-1 rounded-b-full bg-gradient-to-r from-hist-blue via-hist-blue-light to-hist-yellow" />
 
-      <blockquote className="mt-5 line-clamp-7 max-w-[560px] text-[15px] font-medium sm:line-clamp-6 leading-relaxed text-gray-800 sm:text-xl sm:leading-relaxed">
+      <blockquote
+         tabIndex={focusable ? 0 : -1}
+         className="mt-5 min-h-0 max-w-[580px] overflow-y-auto pr-3 text-[15px] font-medium leading-relaxed text-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hist-blue-200 sm:text-xl sm:leading-relaxed [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-hist-blue-200 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar]:w-1.5"
+      >
          {t.content}
       </blockquote>
 
-      <div className="mt-7 flex items-center gap-4">
+      <div className="mt-7 flex shrink-0 items-center gap-4">
          <span className="rounded-full p-[3px] ring-2 ring-hist-yellow">
             <Avatar t={t} size={52} />
          </span>
@@ -177,7 +181,7 @@ const ReviewCard = ({ t }: { t: Testimonial }) => (
 );
 
 // One card in the deck. d = distance from the top of the deck (0 = on top).
-const DeckCard = ({ t, i, index }: { t: Testimonial; i: number; index: MotionValue<number> }) => {
+const DeckCard = ({ t, i, index, active }: { t: Testimonial; i: number; index: MotionValue<number>; active: boolean }) => {
    const d = useTransform(index, (v) => i - v);
    const tilt = i % 2 === 0 ? -1 : 1;
 
@@ -196,7 +200,7 @@ const DeckCard = ({ t, i, index }: { t: Testimonial; i: number; index: MotionVal
          className="absolute inset-0"
          style={{ y, x, scale, rotate, opacity, zIndex: N - i, transformOrigin: "50% 100%" }}
       >
-         <ReviewCard t={t} />
+         <ReviewCard t={t} focusable={active} />
          <motion.div
             className="pointer-events-none absolute inset-0 rounded-[32px] bg-hist-blue-50"
             style={{ opacity: veil }}
@@ -289,7 +293,7 @@ const Testimonials = () => {
                {/* Card deck — centred */}
                <div className="relative h-[clamp(350px,48vh,410px)] w-full max-w-[720px]">
                   {testimonials.map((t, i) => (
-                     <DeckCard key={t.name} t={t} i={i} index={index} />
+                     <DeckCard key={t.name} t={t} i={i} index={index} active={i === active} />
                   ))}
                </div>
 

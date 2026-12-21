@@ -57,11 +57,11 @@ const Hero = () => {
                         <div className="text-gray-600 text-xs sm:text-sm font-medium">Projects Completed</div>
                      </div>
                      <div className="text-center">
-                        <div className="text-xl sm:text-2xl md:text-3xl font-bold text-hist-blue font-allstar">5+</div>
+                        <div className="text-xl sm:text-2xl md:text-3xl font-bold text-hist-blue font-allstar">3+</div>
                         <div className="text-gray-600 text-xs sm:text-sm font-medium">Happy Clients</div>
                      </div>
                      <div className="text-center">
-                        <div className="text-xl sm:text-2xl md:text-3xl font-bold text-hist-blue font-allstar">3+</div>
+                        <div className="text-xl sm:text-2xl md:text-3xl font-bold text-hist-blue font-allstar">4+</div>
                         <div className="text-gray-600 text-xs sm:text-sm font-medium">Years Experience</div>
                      </div>
                   </div>

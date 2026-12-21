@@ -140,7 +140,7 @@ const Industries = () => {
                   <div className="text-gray-600 text-sm sm:text-base">Success Rate</div>
                </div>
                <div className="text-center hover:scale-105 transition-transform">
-                  <div className="text-2xl sm:text-3xl font-bold text-yellow-600 mb-2">3+</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-yellow-600 mb-2">4+</div>
                   <div className="text-gray-600 text-sm sm:text-base">Years Experience</div>
                </div>
             </div>
