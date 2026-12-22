@@ -174,7 +174,7 @@ A properly structured and organized website is easier to position than the poorl
       <p>In its simplest terms, a website structure provides a way of organizing content on a site. Depending on the type of site, the structure can be simple or more complex – with either only a couple of layers or multilayered.<br/>
 The structure should be logical, facilitating the most efficient navigation within the site.</p>
       
-      <p><img src="https://develtio.com/app/uploads/2022/09/web_structure_seo.jpg" alt="Website structure and SEO" /></p>
+      <p><img src="/blog/website-structure-diagram.jpg" alt="A simple website structure: Home, category pages and subpages, with breadcrumbs and a friendly URL" class="w-full rounded-xl my-8" /></p>
       
       <p>In the image above, we can see a simple, adequately composed structure.<br/>
 The site's structure serves as a guide for Google's subpage indexing bot. The bot, when landing on a website, follows the links (both internal and external) and determines the relationship between specific subpages.<br/>
@@ -235,12 +235,12 @@ The correct page hierarchy is also crucial ńfor UX (user experience). It should
       <div class="mt-4"></div>
       <p>When creating an SEO-friendly site, pay attention to its loading speed. A site that takes too long to load will discourage users from visiting. In addition, slow-loading sites may suffer from indexing issues. You can check your site's loading speed using Google's PageSpeed Insights tool. After reviewing the site's loading time, you will be shown tips to improve your results.</p>
     `,
-      image: "https://develtio.com/app/uploads/2022/09/web_structure_seo.jpg",
+      image: "/blog/website-structure-seo.jpg",
       author: {
-         name: "Anna Byczek",
+         name: "Prawesh Bhandari",
          role: "Team Leader SEO",
          avatar: "/Anna-Byczek.png",
-         bio: "Anna is an experienced SEO specialist with over 7 years of experience in search engine optimization. She specializes in technical SEO, content strategy, and website architecture.",
+         bio: "Prawesh is an SEO specialist who focuses on technical SEO, content strategy, and website architecture. He helps businesses improve their search visibility and build websites that are easy for people and search engines to navigate.",
          social: {
             twitter: "annaseo",
             linkedin: "anna-byczek-seo",
@@ -262,7 +262,7 @@ The correct page hierarchy is also crucial ńfor UX (user experience). It should
             replies: [
                {
                   id: "1-1",
-                  author: "Anna Byczek",
+                  author: "Prawesh Bhandari",
                   avatar: "/Anna-Byczek.png",
                   content:
                      "Thanks John! I'm glad you found it helpful. For e-commerce sites, I'd also recommend focusing on your category structure and implementing proper pagination. Feel free to reach out if you have specific questions!",
@@ -289,29 +289,63 @@ The correct page hierarchy is also crucial ńfor UX (user experience). It should
       excerpt:
          "Learn essential patterns and practices for building React applications that can grow with your business needs.",
       content: `
-      <p>Building scalable React applications requires careful planning and adherence to best practices. In this comprehensive guide, we'll explore the key strategies that will help your React applications grow efficiently.</p>
-      
-      <div class="mt-6"></div>
-      
-      <h2><strong>Component Architecture</strong></h2>
-      <div class="mt-4"></div>
-      <p>A well-structured component architecture is the foundation of any scalable React application. Focus on creating reusable, composable components that follow the single responsibility principle.</p>
-      
-      <div class="mt-6"></div>
-      
-      <h2><strong>State Management</strong></h2>
-      <div class="mt-4"></div>
-      <p>Choosing the right state management solution is crucial. Whether you opt for Redux, Zustand, or React's built-in state, consistency and predictability should be your guiding principles.</p>
-      
-      <div class="mt-6"></div>
-      
-      <h2><strong>Performance Optimization</strong></h2>
-      <div class="mt-4"></div>
-      <p>Performance optimization should be built into your development process from the start. Utilize React's built-in optimization features and consider implementing code splitting and lazy loading.</p>
+      <p class="text-lg text-gray-700 leading-relaxed mb-5">Building a React application that works for ten users is easy. Building one that still feels fast and easy to change when it serves thousands of users and a growing team is a different challenge. Scalability in React is less about clever tricks and more about structure: how you organise components, where state lives, how much code the browser has to download and how confidently your team can make changes.</p>
+      <p class="text-lg text-gray-700 leading-relaxed mb-5">In this guide, we'll walk through the practices we rely on at HIST when building React applications that need to grow with a business.</p>
+      <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mt-10 mb-4">Why Scalability Matters from Day One</h2>
+      <p class="text-lg text-gray-700 leading-relaxed mb-5">Most React projects start small, and the decisions made in the first weeks — folder layout, state handling, naming — get copied hundreds of times as the app grows. A good foundation protects:</p>
+      <ul class="list-disc pl-6 space-y-3 mb-6 text-lg text-gray-700 leading-relaxed">
+        <li><strong class="text-gray-900">Development speed:</strong> new features fit into existing patterns instead of fighting them.</li>
+        <li><strong class="text-gray-900">Performance:</strong> pages stay fast as more screens and data are added.</li>
+        <li><strong class="text-gray-900">Onboarding:</strong> new developers can find their way around the codebase quickly.</li>
+        <li><strong class="text-gray-900">Reliability:</strong> a change in one area is less likely to break another.</li>
+      </ul>
+      <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mt-10 mb-4">Component Architecture</h2>
+      <p class="text-lg text-gray-700 leading-relaxed mb-5">A well-structured component architecture is the foundation of any scalable React application. Focus on creating reusable, composable components that follow the single responsibility principle.</p>
+      <ul class="list-disc pl-6 space-y-3 mb-6 text-lg text-gray-700 leading-relaxed">
+        <li><strong class="text-gray-900">Single responsibility:</strong> each component does one job. When a component starts handling layout, data fetching and form logic at once, it is time to split it.</li>
+        <li><strong class="text-gray-900">Composition over configuration:</strong> build complex screens from small pieces using <code class="font-mono text-base bg-hist-blue-50 text-hist-blue-800 rounded px-1.5 py-0.5">children</code>, instead of one component with dozens of props.</li>
+        <li><strong class="text-gray-900">Separate UI from logic:</strong> move data fetching and business rules into custom hooks, so components stay focused on rendering.</li>
+        <li><strong class="text-gray-900">A shared design system:</strong> keep buttons, inputs, cards and modals in one place so the whole app looks and behaves consistently.</li>
+      </ul>
+      <p><img src="/blog/react-architecture.jpg" alt="A React component tree and where each kind of state lives" class="w-full rounded-xl my-8" /></p>
+      <p class="text-lg text-gray-700 leading-relaxed mb-5">In the image above, the App sits at the root, each page is its own feature area, and small reusable components sit at the leaves. Every level only depends on the level directly beneath it, while shared UI components are used everywhere.</p>
+      <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mt-10 mb-4">Organise Code by Feature</h2>
+      <p class="text-lg text-gray-700 leading-relaxed mb-5">Grouping files by type — all components in one folder, all hooks in another — works for small projects but becomes hard to navigate. Grouping by feature keeps everything a feature needs together:</p>
+      <p class="font-mono text-base text-gray-800 bg-hist-blue-50 rounded-lg px-4 py-3 mb-5">src/features/blog/ → components · hooks · api · types</p>
+      <p class="text-lg text-gray-700 leading-relaxed mb-5">When a feature is rewritten or removed, its folder goes with it, and truly shared code lives in a clearly separate place such as <code class="font-mono text-base bg-hist-blue-50 text-hist-blue-800 rounded px-1.5 py-0.5">src/components/ui</code>.</p>
+      <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mt-10 mb-4">State Management</h2>
+      <p class="text-lg text-gray-700 leading-relaxed mb-5">Choosing the right state management solution is crucial. Whether you opt for Redux, Zustand, or React's built-in state, consistency and predictability should be your guiding principles. Not all state is the same, and treating each kind differently is one of the biggest wins:</p>
+      <ul class="list-disc pl-6 space-y-3 mb-6 text-lg text-gray-700 leading-relaxed">
+        <li><strong class="text-gray-900">UI state:</strong> open menus, tabs and form inputs belong in the component itself, with <code class="font-mono text-base bg-hist-blue-50 text-hist-blue-800 rounded px-1.5 py-0.5">useState</code> or <code class="font-mono text-base bg-hist-blue-50 text-hist-blue-800 rounded px-1.5 py-0.5">useReducer</code>.</li>
+        <li><strong class="text-gray-900">Server state:</strong> data from your API is best handled by a library such as TanStack Query, which takes care of caching, loading states and refetching.</li>
+        <li><strong class="text-gray-900">URL state:</strong> filters, search terms and the current page belong in the URL, so views can be shared and the back button works.</li>
+        <li><strong class="text-gray-900">Shared state:</strong> React Context suits values that rarely change, such as the theme or the signed-in user. For global state that changes often, a store like Zustand or Redux Toolkit avoids unnecessary re-renders.</li>
+      </ul>
+      <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mt-10 mb-4">Performance Optimization</h2>
+      <p class="text-lg text-gray-700 leading-relaxed mb-5">Performance optimization should be built into your development process from the start. Utilize React's built-in optimization features and consider implementing code splitting and lazy loading.</p>
+      <ul class="list-disc pl-6 space-y-3 mb-6 text-lg text-gray-700 leading-relaxed">
+        <li><strong class="text-gray-900">Code splitting:</strong> load each route only when it is visited, using <code class="font-mono text-base bg-hist-blue-50 text-hist-blue-800 rounded px-1.5 py-0.5">React.lazy</code> and <code class="font-mono text-base bg-hist-blue-50 text-hist-blue-800 rounded px-1.5 py-0.5">Suspense</code>, so the first page loads faster.</li>
+        <li><strong class="text-gray-900">Measure before optimising:</strong> the React DevTools Profiler shows which components render too often or take too long.</li>
+        <li><strong class="text-gray-900">Memoise deliberately:</strong> <code class="font-mono text-base bg-hist-blue-50 text-hist-blue-800 rounded px-1.5 py-0.5">React.memo</code>, <code class="font-mono text-base bg-hist-blue-50 text-hist-blue-800 rounded px-1.5 py-0.5">useMemo</code> and <code class="font-mono text-base bg-hist-blue-50 text-hist-blue-800 rounded px-1.5 py-0.5">useCallback</code> help when a measured render is expensive — they are not needed everywhere.</li>
+        <li><strong class="text-gray-900">Virtualise long lists:</strong> for lists with hundreds or thousands of items, render only the rows on screen.</li>
+        <li><strong class="text-gray-900">Optimise images:</strong> serve correctly sized, compressed images and lazy-load the ones below the fold.</li>
+      </ul>
+      <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mt-10 mb-4">Type Safety with TypeScript</h2>
+      <p class="text-lg text-gray-700 leading-relaxed mb-5">TypeScript catches whole classes of mistakes before they reach users: a missing prop, a misspelled field in an API response, a function called with the wrong arguments. In a large codebase it also makes refactoring safer, because renaming a prop shows every place that needs to change.</p>
+      <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mt-10 mb-4">Testing and Code Quality</h2>
+      <ul class="list-disc pl-6 space-y-3 mb-6 text-lg text-gray-700 leading-relaxed">
+        <li><strong class="text-gray-900">Test behaviour, not implementation:</strong> React Testing Library encourages tests that use the interface the way a real user would.</li>
+        <li><strong class="text-gray-900">Unit-test the logic:</strong> custom hooks and utility functions are quick to test with a runner such as Vitest or Jest.</li>
+        <li><strong class="text-gray-900">Automate code style:</strong> ESLint and Prettier keep the code consistent, so reviews can focus on logic.</li>
+        <li><strong class="text-gray-900">Check every change:</strong> run tests, type checks and linting automatically on every pull request.</li>
+      </ul>
+      <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mt-10 mb-4">Final Thoughts</h2>
+      <p class="text-lg text-gray-700 leading-relaxed mb-5">Scalable React applications are not built with a single decision but with many small, consistent ones: a clear structure, the right home for each kind of state, less JavaScript sent to the browser and automated quality checks. Put these in place early and your application can keep growing without slowing your team down.</p>
+      <p class="text-lg text-gray-700 leading-relaxed mb-5">Planning a React project, or need help scaling an existing one? Our team at HIST is happy to help.</p>
     `,
       image: "/blog/scalable-react.jpg",
       author: {
-         name: "David Kim",
+         name: "Prawesh Bhandari",
          role: "React Specialist",
          avatar: "/asian-male-developer-glasses.png",
          bio: "David is a React specialist with 6 years of experience building large-scale applications. He's passionate about performance optimization and developer experience.",
@@ -322,7 +356,7 @@ The correct page hierarchy is also crucial ńfor UX (user experience). It should
          },
       },
       date: "March 12, 2024",
-      readTime: "12 min read",
+      readTime: "5 min read",
       tags: ["React", "JavaScript", "Architecture", "Performance", "Best Practices"],
       comments: [],
    },

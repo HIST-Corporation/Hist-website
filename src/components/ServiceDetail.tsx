@@ -83,7 +83,7 @@ const ServiceDetail = () => {
 
             {/* Service Header with Image - Different for marketing */}
             {isMarketingService ? (
-               <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
+               <div className="mt-6 grid md:grid-cols-2 gap-12 items-center mb-16">
                   <div>
                      <div
                         className={`inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold mb-6 ${
@@ -180,7 +180,7 @@ const ServiceDetail = () => {
                </div>
             ) : (
                // Standard header for other services
-               <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
+               <div className="mt-6 grid md:grid-cols-2 gap-12 items-center mb-16">
                   <div>
                      <div className="inline-flex items-center px-4 py-2 bg-hist-yellow rounded-full text-hist-blue text-sm font-semibold mb-6">
                         Service Detail

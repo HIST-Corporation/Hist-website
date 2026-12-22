@@ -396,14 +396,18 @@ const BlogDetails = () => {
                </div>
             </header>
 
-            {/* Featured Image */}
-            <div className="mb-12 rounded-lg overflow-hidden">
-               <img
-                  src={article.image || "/placeholder.svg"}
-                  alt={article.title}
-                  className="w-full h-auto object-cover"
-               />
-            </div>
+         </div>
+
+         {/* Featured image: full width of the page */}
+         <div className="mb-12 w-full overflow-hidden bg-hist-blue-50">
+            <img
+               src={article.image || "/placeholder.svg"}
+               alt={article.title}
+               className="block h-[clamp(240px,45vw,600px)] w-full object-cover"
+            />
+         </div>
+
+         <div className="max-w-5xl mx-auto px-4 pb-8 sm:px-6 lg:px-8">
 
             {/* Article Content */}
             <div className="prose prose-xl max-w-none prose-headings:text-[38px] prose-p:text-gray-700 prose-p:leading-relaxed prose-a:text-hist-blue prose-strong:text-gray-900 mb-14">
