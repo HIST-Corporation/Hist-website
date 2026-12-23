@@ -167,7 +167,7 @@ const ReviewCard = ({ t, focusable = true }: { t: Testimonial; focusable?: boole
          {t.content}
       </blockquote>
 
-      <div className="mt-7 flex shrink-0 items-center gap-4">
+      <div className="mt-7 flex w-full shrink-0 items-center gap-4 self-start pl-2 text-left sm:pl-4">
          <span className="rounded-full p-[3px] ring-2 ring-hist-yellow">
             <Avatar t={t} size={52} />
          </span>
